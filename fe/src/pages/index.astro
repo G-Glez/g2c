@@ -1,0 +1,20 @@
+---
+const apiUrl = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8080 (unset)';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Stocker</title>
+	</head>
+	<body>
+		<h1>Stocker</h1>
+		<p>Frontend placeholder — Astro static site served by Cloudflare Workers.</p>
+		<p>API: <code>{apiUrl}</code></p>
+	</body>
+</html>

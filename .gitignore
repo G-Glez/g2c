@@ -1,5 +1,6 @@
 # Binaries and build artifacts
 build/
+be/build/
 
 # Go
 *.test
@@ -9,12 +10,23 @@ coverage.txt
 # Local environments
 .env
 .local.env
+be/.local.env
 task.md
 plan/
 
 # Terraform
-infra/.terraform/
-infra/*.tfstate
-infra/*.tfstate.*
-infra/terraform.tfstate*
-infra/crash.log
+**/.terraform/
+be/infra/*.tfstate
+be/infra/*.tfstate.*
+be/infra/terraform.tfstate*
+be/infra/crash.log
+
+# FE (Node / Astro)
+fe/node_modules/
+fe/dist/
+fe/.astro/
+fe/.wrangler/
+fe/.dev.vars
+fe/.env
+fe/.env.*
+!fe/.env.example

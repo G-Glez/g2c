@@ -1,0 +1,69 @@
+name: Deploy FE
+
+run-name: Deploy FE ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: dev
+        type: choice
+        options:
+          - dev
+          - prod
+  push:
+    branches: [main]
+    paths:
+      - 'fe/**'
+      - '.github/workflows/deploy-fe.yml'
+  pull_request:
+    paths:
+      - 'fe/**'
+      - '.github/workflows/deploy-fe.yml'
+
+permissions:
+  contents: read
+  deployments: write
+
+env:
+  NODE_VERSION_FILE: fe/.nvmrc
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Push to main -> prod; manual dispatch -> chosen env; PR -> dev (build only).
+    environment: ${{ github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod') }}
+    defaults:
+      run:
+        working-directory: fe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: fe/.nvmrc
+          cache: npm
+          cache-dependency-path: fe/package-lock.json
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          # Public var (baked into the static build), set per GitHub Environment.
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+
+      # PRs only validate the build for now; deploy previews are a later iteration.
+      - name: Deploy to Cloudflare Workers
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # wrangler.jsonc names the prod Worker (stocker-fe); dev overrides it
+          # to stocker-fe-dev via --name.
+          command: deploy --name ${{ (github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod')) == 'dev' && 'stocker-fe-dev' || 'stocker-fe' }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          workingDirectory: fe
