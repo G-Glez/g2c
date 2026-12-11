@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "stocker-fe",
   "compatibility_date": "2026-12-11",
+  "routes": [
+    { "pattern": "stocker.g2c.es", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"

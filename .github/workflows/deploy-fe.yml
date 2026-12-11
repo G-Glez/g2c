@@ -58,8 +58,11 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # wrangler.jsonc names the prod Worker (stocker-fe); dev overrides it
-          # to stocker-fe-dev via --name.
-          command: deploy --name ${{ (github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod')) == 'dev' && 'stocker-fe-dev' || 'stocker-fe' }}
+          # One wrangler config per environment: prod (wrangler.jsonc ->
+          # stocker-fe on stocker.g2c.es), dev (wrangler.dev.jsonc ->
+          # stocker-fe-dev on stocker-dev.g2c.es). The custom-domain route
+          # lives in the config, so selecting the config selects the domain.
+          command: deploy --config ${{ (github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod')) == 'dev' && 'wrangler.dev.jsonc' || 'wrangler.jsonc' }}
+          wranglerVersion: '4.173.1'
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           workingDirectory: fe
