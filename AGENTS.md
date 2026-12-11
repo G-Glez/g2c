@@ -30,7 +30,7 @@ fe/
   wrangler.jsonc              # Worker stocker-fe, assets.directory = ./dist
 .github/workflows/
   deploy-be.yml               # BE: manual workflow_dispatch (dev/prod), OIDC + Terraform apply
-  deploy-fe.yml               # FE: push to main touching fe/** (prod), manual dispatch (dev/prod), PRs build only
+  deploy-fe.yml               # FE: manual dispatch only (dev/prod), PRs build only
 ```
 
 ## Commands
@@ -62,7 +62,7 @@ Local (Windows/PowerShell): run `go test ./...` inside `be/` and `npm run build`
 ## CI/CD
 
 - `.github/workflows/deploy-be.yml`: manual `workflow_dispatch` (dev/prod), OIDC, Lambda build and `terraform apply`. Required secret: `AWS_ACCOUNT_ID`.
-- `.github/workflows/deploy-fe.yml`: build on PRs (no deploy), deploy `stocker-fe` to Cloudflare Workers on push to `main` touching `fe/**`, `stocker-fe-dev`/`stocker-fe` via manual dispatch. Required secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Required environment variable: `PUBLIC_API_URL` (per dev/prod environment; value of the BE `api_url` output, not a secret).
+- `.github/workflows/deploy-fe.yml`: manual `workflow_dispatch` only (dev → `stocker-fe-dev`, prod → `stocker-fe`); PRs touching `fe/**` only validate the build. No push-to-main deploy. Required secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Required environment variable: `PUBLIC_API_URL` (per dev/prod environment; value of the BE `api_url` output, not a secret).
 
 ## Conventions
 

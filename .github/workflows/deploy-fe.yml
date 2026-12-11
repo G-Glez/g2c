@@ -13,11 +13,7 @@ on:
         options:
           - dev
           - prod
-  push:
-    branches: [main]
-    paths:
-      - 'fe/**'
-      - '.github/workflows/deploy-fe.yml'
+  # No push-to-main deploy: FE deploys are manual (workflow_dispatch), like the BE.
   pull_request:
     paths:
       - 'fe/**'
@@ -33,7 +29,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Push to main -> prod; manual dispatch -> chosen env; PR -> dev (build only).
+    # Manual dispatch -> chosen env; PR -> dev (build only, no deploy).
     environment: ${{ github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod') }}
     defaults:
       run:
