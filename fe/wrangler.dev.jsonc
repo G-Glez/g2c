@@ -3,7 +3,7 @@
   "name": "stocker-fe-dev",
   "compatibility_date": "2026-12-11",
   "routes": [
-    { "pattern": "stocker-dev.g2c.es", "custom_domain": true }
+    { "pattern": "dev-stocker.g2c.es", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",

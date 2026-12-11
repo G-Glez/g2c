@@ -28,7 +28,7 @@ fe/
   public/                     # _headers, favicons
   astro.config.mjs            # Static output, no Cloudflare adapter
   wrangler.jsonc              # Prod: Worker stocker-fe on stocker.g2c.es, assets.directory = ./dist
-  wrangler.dev.jsonc          # Dev: Worker stocker-fe-dev on stocker-dev.g2c.es
+  wrangler.dev.jsonc          # Dev: Worker stocker-fe-dev on dev-stocker.g2c.es
 .github/workflows/
   deploy-be.yml               # BE: manual workflow_dispatch (dev/prod), OIDC + Terraform apply
   deploy-fe.yml               # FE: manual dispatch only (dev/prod), PRs build only
@@ -63,7 +63,7 @@ Local (Windows/PowerShell): run `go test ./...` inside `be/` and `npm run build`
 ## CI/CD
 
 - `.github/workflows/deploy-be.yml`: manual `workflow_dispatch` (dev/prod), OIDC, Lambda build and `terraform apply`. Required secret: `AWS_ACCOUNT_ID`.
-- `.github/workflows/deploy-fe.yml`: manual `workflow_dispatch` only (dev → `wrangler.dev.jsonc` / `stocker-dev.g2c.es`, prod → `wrangler.jsonc` / `stocker.g2c.es`); PRs touching `fe/**` only validate the build. No push-to-main deploy. Required secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Required environment variable: `PUBLIC_API_URL` (per dev/prod environment; value of the BE `api_url` output, not a secret).
+- `.github/workflows/deploy-fe.yml`: manual `workflow_dispatch` only (dev → `wrangler.dev.jsonc` / `dev-stocker.g2c.es`, prod → `wrangler.jsonc` / `stocker.g2c.es`); PRs touching `fe/**` only validate the build. No push-to-main deploy. Required secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Required environment variable: `PUBLIC_API_URL` (per dev/prod environment; value of the BE `api_url` output, not a secret).
 
 ## Conventions
 
