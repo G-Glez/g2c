@@ -184,7 +184,10 @@ data "aws_iam_policy_document" "github_tf" {
       "logs:UntagResource",
     ]
 
-    resources = ["arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${var.tags["Project"]}-*:*"]
+    resources = [
+      "arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${var.tags["Project"]}-*",
+      "arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${var.tags["Project"]}-*:*",
+    ]
   }
 
   statement {
