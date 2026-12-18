@@ -45,21 +45,21 @@ data "aws_iam_policy_document" "github_assume" {
 }
 
 resource "aws_iam_role" "lambda" {
-  name               = "${var.tags["Project"]}-lambda-${var.tags["Environment"]}"
+  name               = "${local.name_prefix}-lambda-${var.tags["Environment"]}"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
 
   tags = var.tags
 }
 
 resource "aws_iam_role" "github" {
-  name               = "${var.tags["Project"]}-github-${var.tags["Environment"]}"
+  name               = "${local.name_prefix}-github-${var.tags["Environment"]}"
   assume_role_policy = data.aws_iam_policy_document.github_assume.json
 
   tags = var.tags
 }
 
 resource "aws_iam_policy" "logs" {
-  name        = "${var.tags["Project"]}-logs-${var.tags["Environment"]}"
+  name        = "${local.name_prefix}-logs-${var.tags["Environment"]}"
   description = "Allow Lambda to write CloudWatch logs"
 
   policy = jsonencode({
@@ -104,7 +104,7 @@ data "aws_iam_policy_document" "github_tf" {
       "s3:PutObject",
     ]
 
-    resources = ["arn:aws:s3:::terraform-infra-*/stocker/*"]
+    resources = ["arn:aws:s3:::terraform-infra-*/${local.name_prefix}/*"]
   }
 
   statement {
@@ -148,13 +148,13 @@ data "aws_iam_policy_document" "github_tf" {
   statement {
     sid       = "PassLambdaRole"
     actions   = ["iam:PassRole"]
-    resources = ["arn:aws:iam::*:role/${var.tags["Project"]}-lambda-*"]
+    resources = ["arn:aws:iam::*:role/${local.name_prefix}-lambda-*"]
   }
 
   statement {
     sid       = "Lambda"
     actions   = ["lambda:*"]
-    resources = ["arn:aws:lambda:${var.aws_region}:*:function:${var.tags["Project"]}-*"]
+    resources = ["arn:aws:lambda:${var.aws_region}:*:function:${local.name_prefix}-*"]
   }
 
   statement {
@@ -185,8 +185,8 @@ data "aws_iam_policy_document" "github_tf" {
     ]
 
     resources = [
-      "arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${var.tags["Project"]}-*",
-      "arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${var.tags["Project"]}-*:*",
+      "arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${local.name_prefix}-*",
+      "arn:aws:logs:${var.aws_region}:*:log-group:/aws/lambda/${local.name_prefix}-*:*",
     ]
   }
 
@@ -198,7 +198,7 @@ data "aws_iam_policy_document" "github_tf" {
 }
 
 resource "aws_iam_policy" "github_tf" {
-  name        = "${var.tags["Project"]}-github-tf-${var.tags["Environment"]}"
+  name        = "${local.name_prefix}-github-tf-${var.tags["Environment"]}"
   description = "Permissions for Terraform deployments via GitHub Actions"
 
   policy = data.aws_iam_policy_document.github_tf.json

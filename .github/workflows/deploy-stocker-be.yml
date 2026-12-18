@@ -1,6 +1,6 @@
-name: Deploy BE
+name: Deploy stocker BE
 
-run-name: Deploy BE ${{ github.ref_name }}
+run-name: Deploy stocker BE ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
@@ -38,8 +38,8 @@ jobs:
 
       - uses: actions/cache@v4
         with:
-          path: be/infra/.terraform
-          key: tf-${{ hashFiles('be/infra/.terraform.lock.hcl') }}
+          path: apps/stocker/be/infra/.terraform
+          key: tf-${{ hashFiles('apps/stocker/be/infra/.terraform.lock.hcl') }}
           restore-keys: tf-
 
       - uses: hashicorp/setup-terraform@v3
@@ -48,15 +48,15 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: be/go.mod
+          go-version-file: apps/stocker/be/go.mod
           cache: true
-          cache-dependency-path: be/go.sum
+          cache-dependency-path: apps/stocker/be/go.sum
 
-      - run: make -C be build-lambda
+      - run: make -C apps/stocker/be build-lambda
 
-      - run: terraform init -input=false -reconfigure -backend-config="key=stocker/${{ github.event.inputs.environment || 'prod' }}/terraform.tfstate"
-        working-directory: be/infra
+      - run: terraform init -input=false -reconfigure -backend-config="key=g2c/stocker/${{ github.event.inputs.environment || 'prod' }}/terraform.tfstate"
+        working-directory: apps/stocker/be/infra
 
       - name: Terraform Apply
         run: terraform apply -auto-approve -var-file=envs/${{ github.event.inputs.environment || 'prod' }}.tfvars
-        working-directory: be/infra
+        working-directory: apps/stocker/be/infra

@@ -17,7 +17,7 @@ variable "lambda_memory_size" {
 }
 
 variable "github_repo" {
-  description = "GitHub repository allowed to assume the OIDC role (e.g. G-Glez/stocker)"
+  description = "GitHub repository allowed to assume the OIDC role (e.g. G-Glez/g2c)"
   type        = string
 }
 

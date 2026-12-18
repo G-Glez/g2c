@@ -1,6 +1,7 @@
 .PHONY: help build-lambda test lint tf-plan-dev tf-plan-prod tf-apply-dev tf-apply-prod tf-destroy-dev tf-destroy-prod clean
 
-PROJECT   := stocker
+PROJECT    := g2c
+SUBPROJECT := stocker
 BUILD_DIR := ./build
 
 -include .local.env
@@ -37,8 +38,8 @@ lint:                           ## Run linter
 ## ──────────────────────────────
 
 TF_IMAGE    := hashicorp/terraform:1.11.4
-TF_TMPDIR   := /tmp/opencode/stocker-infra
-TF_CACHEDIR := /tmp/opencode/stocker-tf-cache
+TF_TMPDIR   := /tmp/opencode/g2c-stocker-infra
+TF_CACHEDIR := /tmp/opencode/g2c-stocker-tf-cache
 TF_ENV      := -e AWS_PROFILE -e AWS_REGION -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN
 TF_DOCKER   := docker run --rm --entrypoint sh \
                 -v $(TF_TMPDIR)/infra:/workspace/infra \
@@ -48,7 +49,7 @@ TF_DOCKER   := docker run --rm --entrypoint sh \
                 $(TF_ENV) -w /workspace/infra $(TF_IMAGE) -c
 
 define TF_INIT
-terraform init -reconfigure -backend-config='key=$(PROJECT)/$(1)/terraform.tfstate'
+terraform init -reconfigure -backend-config='key=$(PROJECT)/$(SUBPROJECT)/$(1)/terraform.tfstate'
 endef
 
 define TF_PREPARE

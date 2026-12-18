@@ -1,6 +1,6 @@
-name: Deploy FE
+name: Deploy stocker FE
 
-run-name: Deploy FE ${{ github.ref_name }}
+run-name: Deploy stocker FE ${{ github.ref_name }}
 
 on:
   workflow_dispatch:
@@ -16,15 +16,16 @@ on:
   # No push-to-main deploy: FE deploys are manual (workflow_dispatch), like the BE.
   pull_request:
     paths:
-      - 'fe/**'
-      - '.github/workflows/deploy-fe.yml'
+      - 'apps/stocker/fe/**'
+      - 'packages/ui/**'
+      - '.github/workflows/deploy-stocker-fe.yml'
 
 permissions:
   contents: read
   deployments: write
 
 env:
-  NODE_VERSION_FILE: fe/.nvmrc
+  NODE_VERSION_FILE: apps/stocker/fe/.nvmrc
 
 jobs:
   deploy:
@@ -33,15 +34,15 @@ jobs:
     environment: ${{ github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod') }}
     defaults:
       run:
-        working-directory: fe
+        working-directory: apps/stocker/fe
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: fe/.nvmrc
+          node-version-file: apps/stocker/fe/.nvmrc
           cache: npm
-          cache-dependency-path: fe/package-lock.json
+          cache-dependency-path: apps/stocker/fe/package-lock.json
 
       - run: npm ci
 
@@ -65,4 +66,4 @@ jobs:
           command: deploy --config ${{ (github.event.inputs.environment || (github.event_name == 'pull_request' && 'dev' || 'prod')) == 'dev' && 'wrangler.dev.jsonc' || 'wrangler.jsonc' }}
           wranglerVersion: '4.173.1'
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          workingDirectory: fe
+          workingDirectory: apps/stocker/fe

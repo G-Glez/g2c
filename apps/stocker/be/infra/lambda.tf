@@ -7,7 +7,7 @@ data "archive_file" "api" {
 resource "aws_lambda_function" "api" {
   depends_on = [aws_cloudwatch_log_group.api]
 
-  function_name    = "${var.tags["Project"]}-api-${var.tags["Environment"]}"
+  function_name    = "${local.name_prefix}-api-${var.tags["Environment"]}"
   role             = aws_iam_role.lambda.arn
   filename         = data.archive_file.api.output_path
   source_code_hash = data.archive_file.api.output_base64sha256
@@ -28,7 +28,7 @@ resource "aws_lambda_function" "api" {
 }
 
 resource "aws_cloudwatch_log_group" "api" {
-  name              = "/aws/lambda/${var.tags["Project"]}-api-${var.tags["Environment"]}"
+  name              = "/aws/lambda/${local.name_prefix}-api-${var.tags["Environment"]}"
   retention_in_days = 30
 
   tags = var.tags

@@ -1,5 +1,5 @@
 resource "aws_apigatewayv2_api" "api" {
-  name          = "${var.tags["Project"]}-api-${var.tags["Environment"]}"
+  name          = "${local.name_prefix}-api-${var.tags["Environment"]}"
   protocol_type = "HTTP"
 
   cors_configuration {

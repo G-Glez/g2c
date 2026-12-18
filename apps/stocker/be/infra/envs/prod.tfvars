@@ -1,9 +1,10 @@
-github_repo = "G-Glez/stocker"
+github_repo = "G-Glez/g2c"
 
 lambda_timeout = 60
 
 tags = {
-  Project     = "stocker"
+  Project     = "g2c"
+  SubProject  = "stocker"
   Environment = "prod"
   ManagedBy   = "terraform"
 }

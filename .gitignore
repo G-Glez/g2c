@@ -1,6 +1,6 @@
 # Binaries and build artifacts
 build/
-be/build/
+apps/stocker/be/build/
 
 # Go
 *.test
@@ -10,23 +10,27 @@ coverage.txt
 # Local environments
 .env
 .local.env
-be/.local.env
+apps/stocker/be/.local.env
 task.md
 plan/
 
 # Terraform
 **/.terraform/
-be/infra/*.tfstate
-be/infra/*.tfstate.*
-be/infra/terraform.tfstate*
-be/infra/crash.log
+apps/stocker/be/infra/*.tfstate
+apps/stocker/be/infra/*.tfstate.*
+apps/stocker/be/infra/terraform.tfstate*
+apps/stocker/be/infra/crash.log
+infra/common/*.tfstate
+infra/common/*.tfstate.*
+infra/common/terraform.tfstate*
+infra/common/crash.log
 
 # FE (Node / Astro)
-fe/node_modules/
-fe/dist/
-fe/.astro/
-fe/.wrangler/
-fe/.dev.vars
-fe/.env
-fe/.env.*
-!fe/.env.example
+**/node_modules/
+apps/stocker/fe/dist/
+apps/stocker/fe/.astro/
+apps/stocker/fe/.wrangler/
+apps/stocker/fe/.dev.vars
+apps/stocker/fe/.env
+apps/stocker/fe/.env.*
+!apps/stocker/fe/.env.example
