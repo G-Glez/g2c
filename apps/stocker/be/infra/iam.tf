@@ -104,7 +104,8 @@ data "aws_iam_policy_document" "github_tf" {
       "s3:PutObject",
     ]
 
-    resources = ["arn:aws:s3:::terraform-infra-*/${local.name_prefix}/*"]
+    # State keys are <project>/<subproject>/<env>/... (slash, not the hyphenated name_prefix).
+    resources = ["arn:aws:s3:::terraform-infra-*/${var.tags["Project"]}/${var.tags["SubProject"]}/*"]
   }
 
   statement {
